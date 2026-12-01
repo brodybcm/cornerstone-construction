@@ -240,9 +240,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxBackdrop = document.getElementById('lightboxBackdrop');
   const lightboxQuoteBtn = document.getElementById('lightboxQuoteBtn');
+  let lastFocusedEl = null;
 
-  function openLightbox(src, title, caption) {
+  function openLightbox(src, title, caption, returnFocusEl) {
     if (!lightbox) return;
+    lastFocusedEl =
+      returnFocusEl instanceof HTMLElement
+        ? returnFocusEl
+        : document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement
+          : null;
     if (lightboxImg) {
       lightboxImg.src = src;
       lightboxImg.alt = title || 'Cornerstone Construction Project Photo';
@@ -251,12 +258,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightboxCaption) lightboxCaption.textContent = caption || '';
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.hidden = true;
     document.body.style.overflow = '';
+    if (lastFocusedEl) {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   projectCards.forEach((card) => {
@@ -264,7 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
       openLightbox(
         card.dataset.lightboxSrc,
         card.dataset.lightboxTitle,
-        card.dataset.lightboxCaption
+        card.dataset.lightboxCaption,
+        card.querySelector('.project-zoom-btn')
       );
     });
   });
