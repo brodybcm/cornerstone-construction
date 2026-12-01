@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <span>${phase.label}</span>
         `;
         button.addEventListener('click', () => {
-          openLightbox(phase.src, data.title, phase.caption);
+          openPhaseInGallery(phase.src, data.title, phase.caption, 'Structural / Storm / Fire Restoration', button);
         });
         baProgressThumbs.appendChild(button);
       });
@@ -207,90 +207,365 @@ document.addEventListener('DOMContentLoaded', () => {
   // Bind initial progress thumbs
   document.querySelectorAll('.prog-thumb').forEach((thumb) => {
     thumb.addEventListener('click', () => {
-      openLightbox(
+      openPhaseInGallery(
         thumb.dataset.lightboxSrc,
         baCaseTitle ? baCaseTitle.textContent : 'Project Phase',
-        thumb.dataset.lightboxCaption
+        thumb.dataset.lightboxCaption,
+        'Structural / Storm / Fire Restoration',
+        thumb
       );
     });
   });
 
-  // 4. Filterable Portfolio Gallery
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  // 4. Interactive Project Gallery Modal (Native <dialog>)
+  const galleryItems = [
+    {
+      src: 'assets/images/hero-cover-roof.jpg',
+      category: 'roofing',
+      tag: 'ARCHITECTURAL ROOFING',
+      meta: 'South Georgia · Architectural Shingles',
+      title: 'Waterfront Architectural Shingle Roof System',
+      caption: 'Precision charcoal architectural shingle roof with high-profile ridge cap on a waterfront residence in South Georgia.',
+      service: 'Roofing (Shingle / Metal / Flat)'
+    },
+    {
+      src: 'assets/images/metal-roof.jpg',
+      category: 'roofing',
+      tag: 'METAL ROOFING',
+      meta: 'Nov 17 · Build CCR · Metal Roof System',
+      title: 'Forest Green Ribbed Metal Roof Installation',
+      caption: '"Interested in a metal roof? Check out this gem!" Heavy-gauge metal roofing panels with weather-tight ridge flashing and chimney counter-flashing.',
+      service: 'Roofing (Shingle / Metal / Flat)'
+    },
+    {
+      src: 'assets/images/insurance-roof.jpg',
+      category: 'roofing',
+      tag: 'INSURANCE ADVOCACY',
+      meta: 'Sep 11 · Insurance Claim · Multi-Gable Re-Roof',
+      title: 'Insurance-Cooperated Architectural Roof',
+      caption: '"This one took some time, but we finally were able to get insurance to cooperate!!" Multi-valley residential roof replacement covered through claim advocacy.',
+      service: 'Mitigation & Insurance Claim Assistance'
+    },
+    {
+      src: 'assets/images/flat-roof.jpg',
+      category: 'roofing',
+      tag: 'WARRANTIED FLAT ROOF',
+      meta: 'Aug 28 · Warranty Attached · Low-Slope Membrane',
+      title: 'Professionally Warrantied Flat Roof System',
+      // unslop-anything-ignore buzzword-copy
+      caption: '"This homeowner needed to make sure the flat roof was professionally installed with the proper warranty attached." Seamless poolside low-slope roof.',
+      service: 'Roofing (Shingle / Metal / Flat)'
+    },
+    {
+      src: 'assets/images/reroof-2.jpg',
+      category: 'roofing',
+      tag: '40-SQUARE RE-ROOF',
+      meta: 'Oct 2 · 4,000+ Sq Ft Roof · Full Tear-Off',
+      title: '40-Square Architectural Re-Roof Transformation',
+      caption: '"40 squares later and another happy client!" Full roof replacement spanning main gables, front porch overhang, and attached two-car carport.',
+      service: 'Roofing (Shingle / Metal / Flat)'
+    },
+    {
+      src: 'assets/images/reroof-4.jpg',
+      category: 'roofing',
+      tag: 'ROOF DECK PREP',
+      meta: 'Oct 2 · Synthetic Underlayment',
+      title: 'Synthetic Moisture Barrier & Valley Engineering',
+      caption: 'Every re-roof starts with clean decking inspection, premium synthetic underlayment, valley lining, and precision starter courses.',
+      service: 'Roofing (Shingle / Metal / Flat)'
+    },
+    {
+      src: 'assets/images/pine-tree-restoration.jpg',
+      category: 'restoration',
+      tag: 'TREE & STORM RESTORATION',
+      meta: 'Nov 15 · Storm Recovery · Structural Rebuild',
+      title: 'Catastrophic 4-Pine-Tree Impact Restoration',
+      caption: '"Almost done with this one. Can you tell 4 mature pine trees went right through this house?" Complete truss, roof, soffit, and interior rebuild.',
+      service: 'Structural / Storm / Fire Restoration'
+    },
+    {
+      src: 'assets/images/restoration-5.jpg',
+      category: 'restoration',
+      tag: 'FULL HOME REVAMP',
+      meta: 'Oct 27 · Turn-Key Rebuild · Roofing, Framing & Paint',
+      title: 'Complete Fire-Damaged Home Exterior Rebirth',
+      caption: 'Following severe roof and structural fire damage, our crew installed brand-new trusses, architectural shingles, carport ceilings, and modern white brick paint.',
+      service: 'Structural / Storm / Fire Restoration'
+    },
+    {
+      src: 'assets/images/restoration-4.jpg',
+      category: 'restoration',
+      tag: 'STRUCTURAL FRAMING',
+      meta: 'Oct 27 · Structural Carpentry · Interior Framing',
+      title: 'Gut-to-Studs Structural Framing Reconstruction',
+      caption: 'Complete removal of compromised framing and installation of plumb, code-compliant new timber wall studs and ceiling framing.',
+      service: 'Structural / Storm / Fire Restoration'
+    },
+    {
+      src: 'assets/images/restoration-3.jpg',
+      category: 'restoration',
+      tag: 'FIRE MITIGATION',
+      meta: 'Oct 27 · Mitigation Phase · Demolition & Remediation',
+      title: 'Heavy Fire & Smoke Structural Mitigation',
+      caption: 'Safe, thorough strip-out of smoke-saturated materials and charred trusses down to the concrete slab so the rebuild starts completely clean.',
+      service: 'Mitigation & Insurance Claim Assistance'
+    },
+    {
+      src: 'assets/images/tile-install-2.jpg',
+      category: 'remodeling',
+      tag: 'TILE & FLOORING',
+      meta: 'Nov 18 · Interior Remodel · Custom Tile Flooring',
+      title: 'Classic Octagon & Gray Dot Mosaic Bath Floor',
+      caption: '"What are your thoughts on this tile install?" Crisp geometric tile layout with uniform grout lines and clean plumbing rough-in transitions.',
+      service: 'Flooring & Custom Tile Installation'
+    },
+    {
+      src: 'assets/images/tile-install-1.jpg',
+      category: 'remodeling',
+      tag: 'FINISH CRAFTSMANSHIP',
+      meta: 'Nov 18 · Detail Inspection · Flooring & Grout Work',
+      title: 'Close-Up Tile Alignment & Grout Finish',
+      caption: 'Our interior finish crews bring the same discipline to bathroom tile and flooring that our structural crews bring to 40-square roofs.',
+      service: 'Flooring & Custom Tile Installation'
+    }
+  ];
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
+  const galleryModal = document.getElementById('galleryModal');
+  const galleryClose = document.getElementById('galleryClose');
+  const galleryFilterBtns = document.querySelectorAll('[data-gallery-filter]');
+  const galleryStage = document.getElementById('galleryStage');
+  const galleryImg = document.getElementById('galleryImg');
+  const galleryTag = document.getElementById('galleryTag');
+  const galleryCounter = document.getElementById('galleryCounter');
+  const galleryMeta = document.getElementById('galleryMeta');
+  const galleryTitle = document.getElementById('galleryTitle');
+  const galleryCaption = document.getElementById('galleryCaption');
+  const galleryPrev = document.getElementById('galleryPrev');
+  const galleryNext = document.getElementById('galleryNext');
+  const galleryThumbs = document.getElementById('galleryThumbs');
+  const galleryQuoteBtn = document.getElementById('galleryQuoteBtn');
 
-      projectCards.forEach((card) => {
-        const matches = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !matches;
+  let activeGalleryCat = 'all';
+  let filteredGallery = galleryItems.slice();
+  let activeGalleryIndex = 0;
+  let lastGalleryFocusEl = null;
+
+  function renderGallerySlide() {
+    const item = filteredGallery[activeGalleryIndex];
+    if (!item) return;
+
+    if (galleryImg) {
+      galleryImg.src = item.src;
+      galleryImg.alt = item.title;
+    }
+    if (galleryTag) galleryTag.textContent = item.tag;
+    if (galleryCounter) galleryCounter.textContent = `${activeGalleryIndex + 1} / ${filteredGallery.length}`;
+    if (galleryMeta) galleryMeta.textContent = item.meta;
+    if (galleryTitle) galleryTitle.textContent = item.title;
+    if (galleryCaption) galleryCaption.textContent = item.caption;
+    if (galleryQuoteBtn) galleryQuoteBtn.dataset.service = item.service || 'Roofing (Shingle / Metal / Flat)';
+
+    if (galleryThumbs) {
+      Array.from(galleryThumbs.children).forEach((thumbBtn, idx) => {
+        thumbBtn.classList.toggle('active', idx === activeGalleryIndex);
+        if (idx === activeGalleryIndex) {
+          thumbBtn.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
       });
+    }
+  }
+
+  function renderGalleryThumbs() {
+    if (!galleryThumbs) return;
+    galleryThumbs.innerHTML = '';
+    filteredGallery.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `gallery-thumb-btn${idx === activeGalleryIndex ? ' active' : ''}`;
+      btn.setAttribute('aria-label', `View ${item.title}`);
+      btn.innerHTML = `<img src="${item.src}" alt="${item.title}" />`;
+      btn.addEventListener('click', () => {
+        activeGalleryIndex = idx;
+        renderGallerySlide();
+      });
+      galleryThumbs.appendChild(btn);
     });
-  });
+  }
 
-  // 5. Lightbox Modal for Project Inspection
-  const lightbox = document.getElementById('projectLightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxTitle = document.getElementById('lightboxTitle');
-  const lightboxCaption = document.getElementById('lightboxCaption');
-  const lightboxClose = document.getElementById('lightboxClose');
-  const lightboxBackdrop = document.getElementById('lightboxBackdrop');
-  const lightboxQuoteBtn = document.getElementById('lightboxQuoteBtn');
-  let lastFocusedEl = null;
+  function setGalleryCategory(cat, startIndex = 0) {
+    activeGalleryCat = cat;
+    filteredGallery =
+      cat === 'all' ? galleryItems.slice() : galleryItems.filter((item) => item.category === cat);
+    activeGalleryIndex = Math.max(0, Math.min(startIndex, filteredGallery.length - 1));
 
-  function openLightbox(src, title, caption, returnFocusEl) {
-    if (!lightbox) return;
-    lastFocusedEl =
+    galleryFilterBtns.forEach((btn) => {
+      const isMatch = btn.dataset.galleryFilter === cat;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    renderGalleryThumbs();
+    renderGallerySlide();
+  }
+
+  function stepGallery(delta) {
+    if (!filteredGallery.length) return;
+    activeGalleryIndex = (activeGalleryIndex + delta + filteredGallery.length) % filteredGallery.length;
+    renderGallerySlide();
+  }
+
+  function openGalleryModal(cat = 'all', startIndex = 0, returnFocusEl = null) {
+    if (!galleryModal) return;
+    lastGalleryFocusEl =
       returnFocusEl instanceof HTMLElement
         ? returnFocusEl
         : document.activeElement instanceof HTMLElement && document.activeElement !== document.body
           ? document.activeElement
           : null;
-    if (lightboxImg) {
-      lightboxImg.src = src;
-      lightboxImg.alt = title || 'Cornerstone Construction Project Photo';
-    }
-    if (lightboxTitle) lightboxTitle.textContent = title || 'Project Inspection';
-    if (lightboxCaption) lightboxCaption.textContent = caption || '';
-    lightbox.hidden = false;
+    setGalleryCategory(cat, startIndex);
+    if (!galleryModal.open) galleryModal.showModal();
     document.body.style.overflow = 'hidden';
-    if (lightboxClose) lightboxClose.focus();
+    if (galleryClose) galleryClose.focus();
   }
 
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocusedEl) {
-      lastFocusedEl.focus();
-      lastFocusedEl = null;
+  function openPhaseInGallery(src, title, caption, service, returnFocusEl) {
+    const existingIdx = galleryItems.findIndex((item) => item.src === src);
+    if (existingIdx !== -1) {
+      openGalleryModal('all', existingIdx, returnFocusEl);
+      return;
     }
+    if (!galleryModal) return;
+    lastGalleryFocusEl = returnFocusEl instanceof HTMLElement ? returnFocusEl : null;
+    activeGalleryCat = 'all';
+    filteredGallery = [
+      {
+        src,
+        category: 'restoration',
+        tag: 'PROGRESS PHASE',
+        meta: 'Before & After Progress Inspection',
+        title,
+        caption,
+        service
+      },
+      ...galleryItems
+    ];
+    activeGalleryIndex = 0;
+    galleryFilterBtns.forEach((btn) => {
+      const isAll = btn.dataset.galleryFilter === 'all';
+      btn.classList.toggle('active', isAll);
+      btn.setAttribute('aria-selected', String(isAll));
+    });
+    renderGalleryThumbs();
+    renderGallerySlide();
+    if (!galleryModal.open) galleryModal.showModal();
+    document.body.style.overflow = 'hidden';
+    if (galleryClose) galleryClose.focus();
   }
 
-  projectCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      openLightbox(
-        card.dataset.lightboxSrc,
-        card.dataset.lightboxTitle,
-        card.dataset.lightboxCaption,
-        card.querySelector('.project-zoom-btn')
-      );
+  function closeGalleryModal() {
+    if (!galleryModal) return;
+    if (galleryModal.open) galleryModal.close();
+  }
+
+  if (galleryModal) {
+    galleryModal.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      if (lastGalleryFocusEl) {
+        lastGalleryFocusEl.focus();
+        lastGalleryFocusEl = null;
+      }
+    });
+
+    galleryModal.addEventListener('click', (e) => {
+      if (e.target === galleryModal) closeGalleryModal();
+    });
+  }
+
+  document.querySelectorAll('[data-open-gallery]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openGalleryModal(trigger.dataset.openGallery || 'all', 0, trigger);
     });
   });
 
-  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
-  if (lightboxQuoteBtn) lightboxQuoteBtn.addEventListener('click', closeLightbox);
+  galleryFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setGalleryCategory(btn.dataset.galleryFilter || 'all', 0);
+    });
+  });
+
+  if (galleryPrev) galleryPrev.addEventListener('click', () => stepGallery(-1));
+  if (galleryNext) galleryNext.addEventListener('click', () => stepGallery(1));
+  if (galleryClose) galleryClose.addEventListener('click', closeGalleryModal);
+
+  if (galleryStage) {
+    let touchStartX = 0;
+    galleryStage.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0]?.clientX || 0;
+      },
+      { passive: true }
+    );
+    galleryStage.addEventListener(
+      'touchend',
+      (e) => {
+        const deltaX = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          stepGallery(deltaX < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+  }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && !lightbox.hidden) {
-      closeLightbox();
-    }
+    if (!galleryModal || !galleryModal.open) return;
+    if (e.key === 'ArrowLeft') stepGallery(-1);
+    if (e.key === 'ArrowRight') stepGallery(1);
   });
+
+  // 5. Scope & Budget Planner Modal (Native <dialog>)
+  const plannerModal = document.getElementById('plannerModal');
+  const openPlannerBtn = document.getElementById('openPlannerBtn');
+  const plannerClose = document.getElementById('plannerClose');
+  let lastPlannerFocusEl = null;
+
+  function openPlannerModal(triggerEl) {
+    if (!plannerModal) return;
+    lastPlannerFocusEl =
+      triggerEl instanceof HTMLElement
+        ? triggerEl
+        : document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement
+          : null;
+    if (!plannerModal.open) plannerModal.showModal();
+    document.body.style.overflow = 'hidden';
+    if (plannerClose) plannerClose.focus();
+  }
+
+  function closePlannerModal() {
+    if (!plannerModal) return;
+    if (plannerModal.open) plannerModal.close();
+  }
+
+  if (openPlannerBtn) {
+    openPlannerBtn.addEventListener('click', () => openPlannerModal(openPlannerBtn));
+  }
+  if (plannerClose) {
+    plannerClose.addEventListener('click', closePlannerModal);
+  }
+  if (plannerModal) {
+    plannerModal.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      if (lastPlannerFocusEl) {
+        lastPlannerFocusEl.focus();
+        lastPlannerFocusEl = null;
+      }
+    });
+    plannerModal.addEventListener('click', (e) => {
+      if (e.target === plannerModal) closePlannerModal();
+    });
+  }
 
   // 6. Interactive Project Scope & Budget Planner
   const estPills = document.querySelectorAll('.est-pill');
@@ -452,8 +727,31 @@ document.addEventListener('DOMContentLoaded', () => {
         projectDetailsTextarea.value = summaryText + '\n\nAdditional Notes: ';
       }
 
+      lastPlannerFocusEl = null;
+      closePlannerModal();
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
       projectDetailsTextarea?.focus();
+    });
+  }
+
+  // Gallery Modal "Request Similar Quote" button
+  if (galleryQuoteBtn) {
+    galleryQuoteBtn.addEventListener('click', () => {
+      const targetService = galleryQuoteBtn.dataset.service;
+      if (projectServiceSelect && targetService) {
+        Array.from(projectServiceSelect.options).forEach((opt) => {
+          if (opt.value === targetService) {
+            projectServiceSelect.value = targetService;
+          }
+        });
+      }
+      if (projectDetailsTextarea && galleryTitle) {
+        projectDetailsTextarea.value = `Interested in project similar to: ${galleryTitle.textContent}\n\nAdditional Notes: `;
+      }
+      lastGalleryFocusEl = null;
+      closeGalleryModal();
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('clientName')?.focus();
     });
   }
 
@@ -541,6 +839,27 @@ document.addEventListener('DOMContentLoaded', () => {
     resetFormBtn.addEventListener('click', () => {
       if (formSuccessPanel) formSuccessPanel.hidden = true;
       if (estimateForm) estimateForm.hidden = false;
+    });
+  }
+
+  // 8. Floating Scroll-to-Top Button
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+  function updateScrollTopBtn() {
+    if (!scrollTopBtn) return;
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 450);
+  }
+
+  if (scrollTopBtn) {
+    window.addEventListener('scroll', updateScrollTopBtn, { passive: true });
+    updateScrollTopBtn();
+
+    scrollTopBtn.addEventListener('click', () => {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? 'auto' : 'smooth'
+      });
     });
   }
 });

@@ -218,9 +218,11 @@
           <div class="showcase-footer">
             <div class="showcase-meta">
               <span class="mono-text">HQ: 2904 N. Oak St, Valdosta</span>
-              <span class="mono-text"> Warranties Attached</span>
+              <span class="mono-text">Warranties Attached</span>
             </div>
-            <a href="#portfolio" class="showcase-link">View All 17 Photos →</a>
+            <button type="button" class="showcase-link showcase-link-btn" data-open-gallery="all">
+              View All 12 Photos →
+            </button>
           </div>
         </aside>
       </div>
@@ -509,7 +511,7 @@
       </div>
     </section>
 
-    <!-- FILTERABLE PORTFOLIO SECTION (ALL REAL PROJECT PHOTOS) -->
+    <!-- COMPACT GALLERY LAUNCHER SECTION (OPENS INTERACTIVE GALLERY MODAL) -->
     <section class="section portfolio-section" id="portfolio">
       <div class="container">
         <div class="section-header">
@@ -517,254 +519,58 @@
             <span class="section-kicker">South Georgia project portfolio</span>
             <h2 class="section-title">RECENT PROJECTS FROM THE FIELD</h2>
           </div>
-          <div class="portfolio-filters" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all">All Work (12)</button>
-            <button type="button" class="filter-btn" data-filter="roofing">Roofing Systems</button>
-            <button type="button" class="filter-btn" data-filter="restoration">Storm &amp; Fire Restoration</button>
-            <button type="button" class="filter-btn" data-filter="remodeling">Remodeling, Tile &amp; Paint</button>
-          </div>
+          <button type="button" class="btn btn-gold" data-open-gallery="all">
+            Open Full Gallery (12 Photos) ⤢
+          </button>
         </div>
 
-        <div class="portfolio-grid" id="portfolioGrid">
-          <!-- Card 1: Waterfront Architectural Roof (Cover) -->
-          <article class="project-card" data-category="roofing"
-            data-lightbox-src="assets/images/hero-cover-roof.jpg"
-            data-lightbox-title="Waterfront Architectural Shingle Roof System"
-            data-lightbox-caption="Precision charcoal architectural shingle roof with high-profile ridge cap on a waterfront residence in South Georgia.">
-            <div class="project-img-wrap">
-              <img src="assets/images/hero-cover-roof.jpg" alt="Waterfront architectural shingle roof installation" loading="lazy" />
-              <span class="project-tag">ARCHITECTURAL ROOFING</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>South Georgia</span>
-                <span>Architectural Shingles</span>
+        <div class="gallery-collections-grid">
+          <!-- Collection 1: Roofing Systems -->
+          <article class="collection-card">
+            <button type="button" class="collection-trigger" data-open-gallery="roofing" aria-label="Open Roofing Systems gallery with 6 photos">
+              <div class="collection-img-wrap">
+                <img src="assets/images/hero-cover-roof.jpg" alt="Architectural shingle, metal, and flat roofs by Cornerstone Construction" loading="lazy" />
+                <span class="collection-count">6 Photos</span>
               </div>
-              <h3>Waterfront Architectural Shingle Roof</h3>
-              <p>Complete dimensional charcoal shingle installation with reinforced hip and ridge cap protection against coastal and lakefront winds.</p>
-            </div>
+              <div class="collection-body">
+                <span class="collection-kicker">Shingle · Metal · Flat</span>
+                <h3>Roofing Systems</h3>
+                <p>40-square architectural re-roofs, forest green ribbed metal, insurance-approved roofs, and warrantied flat membranes.</p>
+                <span class="collection-cta">Browse 6 Roofing Photos →</span>
+              </div>
+            </button>
           </article>
 
-          <!-- Card 2: Metal Roof (Nov 17) -->
-          <article class="project-card" data-category="roofing"
-            data-lightbox-src="assets/images/metal-roof.jpg"
-            data-lightbox-title="Custom Forest Green Ribbed Metal Roof"
-            data-lightbox-caption="Nov 17 Post: 'Interested in a metal roof? Check out this gem! Call us @ Build CCR 229-259-6001'">
-            <div class="project-img-wrap">
-              <img src="assets/images/metal-roof.jpg" alt="Forest green metal roof installation by Build CCR" loading="lazy" />
-              <span class="project-tag">METAL ROOFING</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Nov 17 • Build CCR</span>
-                <span>Metal Roof System</span>
+          <!-- Collection 2: Storm & Fire Restoration -->
+          <article class="collection-card">
+            <button type="button" class="collection-trigger" data-open-gallery="restoration" aria-label="Open Storm and Fire Restoration gallery with 4 photos">
+              <div class="collection-img-wrap">
+                <img src="assets/images/pine-tree-restoration.jpg" alt="Structural restoration after 4 mature pine trees fell through South Georgia home" loading="lazy" />
+                <span class="collection-count">4 Photos</span>
               </div>
-              <h3>Forest Green Ribbed Metal Roof Installation</h3>
-              <p><em>"Interested in a metal roof? Check out this gem!"</em> Heavy-gauge metal roofing panels with weather-tight ridge flashing and chimney counter-flashing.</p>
-            </div>
+              <div class="collection-body">
+                <span class="collection-kicker">Fallen Trees · Fire · Framing</span>
+                <h3>Storm &amp; Fire Restoration</h3>
+                <p>Catastrophic 4-pine-tree structural rebuilds, charred truss mitigation, gut-to-studs framing, and painted brick revamps.</p>
+                <span class="collection-cta">Browse 4 Restoration Photos →</span>
+              </div>
+            </button>
           </article>
 
-          <!-- Card 3: 4 Mature Pine Trees Restoration (Nov 15) -->
-          <article class="project-card" data-category="restoration"
-            data-lightbox-src="assets/images/pine-tree-restoration.jpg"
-            data-lightbox-title="4 Mature Pine Trees Structural Rebuild"
-            data-lightbox-caption="Nov 15 Post: 'Almost done with this one. Can you tell 4 mature pine trees went right through this house?'">
-            <div class="project-img-wrap">
-              <img src="assets/images/pine-tree-restoration.jpg" alt="Brick house restored after 4 mature pine trees fell through roof" loading="lazy" />
-              <span class="project-tag">TREE &amp; STORM RESTORATION</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Nov 15 • Storm Recovery</span>
-                <span>Structural &amp; Roof Rebuild</span>
+          <!-- Collection 3: Remodeling, Tile & Paint -->
+          <article class="collection-card">
+            <button type="button" class="collection-trigger" data-open-gallery="remodeling" aria-label="Open Remodeling, Tile and Paint gallery with 2 photos">
+              <div class="collection-img-wrap">
+                <img src="assets/images/tile-install-2.jpg" alt="Octagon and gray dot mosaic bathroom tile floor installation" loading="lazy" />
+                <span class="collection-count">2 Photos</span>
               </div>
-              <h3>Catastrophic 4-Pine-Tree Impact Restoration</h3>
-              <p><em>"Almost done with this one. Can you tell 4 mature pine trees went right through this house?"</em> Complete truss, roof, soffit, and interior rebuild.</p>
-            </div>
-          </article>
-
-          <!-- Card 4: Bathroom Mosaic Tile Install (Nov 18) -->
-          <article class="project-card" data-category="remodeling"
-            data-lightbox-src="assets/images/tile-install-2.jpg"
-            data-lightbox-title="Custom Octagon &amp; Dot Mosaic Bathroom Tile"
-            data-lightbox-caption="Nov 18 Post: 'What are your thoughts on this tile install?' Full bathroom floor tile installation with precision toilet flange cutout.">
-            <div class="project-img-wrap">
-              <img src="assets/images/tile-install-2.jpg" alt="Bathroom octagon and dot mosaic tile floor installation" loading="lazy" />
-              <span class="project-tag">TILE &amp; FLOORING</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Nov 18 • Interior Remodel</span>
-                <span>Custom Tile Flooring</span>
+              <div class="collection-body">
+                <span class="collection-kicker">Tile · Flooring · Finish</span>
+                <h3>Remodeling, Tile &amp; Paint</h3>
+                <p>Precision octagon-and-dot bathroom mosaic tile layouts, uniform grout lines, and crisp interior/exterior finishes.</p>
+                <span class="collection-cta">Browse 2 Remodel Photos →</span>
               </div>
-              <h3>Classic Octagon &amp; Gray Dot Mosaic Bath Floor</h3>
-              <p><em>"What are your thoughts on this tile install?"</em> Crisp geometric tile layout with uniform grout lines and clean plumbing rough-in transitions.</p>
-            </div>
-          </article>
-
-          <!-- Card 5: Insurance-Approved Roof Replacement (Sep 11) -->
-          <article class="project-card" data-category="roofing"
-            data-lightbox-src="assets/images/insurance-roof.jpg"
-            data-lightbox-title="Insurance Claim Approved Roof Replacement"
-            data-lightbox-caption="Sep 11 Post: 'This one took some time, but we finally were able to get insurance to cooperate !! Are you having issues with your insurance? Call us @ 229-259-6001'">
-            <div class="project-img-wrap">
-              <img src="assets/images/insurance-roof.jpg" alt="Insurance claim roof replacement in Valdosta GA" loading="lazy" />
-              <span class="project-tag">INSURANCE ADVOCACY</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Sep 11 • Insurance Claim</span>
-                <span>Multi-Gable Re-Roof</span>
-              </div>
-              <h3>Insurance-Cooperated Architectural Roof</h3>
-              <p><em>"This one took some time, but we finally were able to get insurance to cooperate!!"</em> Multi-valley residential roof replacement covered through claim advocacy.</p>
-            </div>
-          </article>
-
-          <!-- Card 6: Warrantied Flat Roof Installation (Aug 28) -->
-          <article class="project-card" data-category="roofing"
-            data-lightbox-src="assets/images/flat-roof.jpg"
-            data-lightbox-title="Warrantied Low-Slope / Flat Roof Installation"
-            data-lightbox-caption="Aug 28 Post: 'Final product! This homeowner needed to make sure the flat roof was professionally installed with the proper warranty attached. Call us @ 229-259-6001'">
-            <div class="project-img-wrap">
-              <img src="assets/images/flat-roof.jpg" alt="Professionally installed flat roof with warranty attached" loading="lazy" />
-              <span class="project-tag">WARRANTIED FLAT ROOF</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Aug 28 • Warranty Attached</span>
-                <span>Low-Slope Membrane</span>
-              </div>
-              <h3>Professionally Warrantied Flat Roof System</h3>
-              <!-- unslop-anything-ignore buzzword-copy -->
-              <p><em>"This homeowner needed to make sure the flat roof was professionally installed with the proper warranty attached."</em> Seamless poolside low-slope roof.</p>
-            </div>
-          </article>
-
-          <!-- Card 7: 40-Square Re-Roof Completed (Oct 2) -->
-          <article class="project-card" data-category="roofing"
-            data-lightbox-src="assets/images/reroof-2.jpg"
-            data-lightbox-title="40-Square Residential Re-Roof (Completed)"
-            data-lightbox-caption="Oct 2 Post: 'Before and after of our most recent re-roof. 40 squares later and another happy client! Are you in the market for a new roof, home addition, or remodel? #buildccr'">
-            <div class="project-img-wrap">
-              <img src="assets/images/reroof-2.jpg" alt="40-square residential re-roof completed in South GA" loading="lazy" />
-              <span class="project-tag">40-SQUARE RE-ROOF</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Oct 2 • 4,000+ Sq Ft Roof</span>
-                <span>Full Tear-Off &amp; Install</span>
-              </div>
-              <h3>40-Square Architectural Re-Roof Transformation</h3>
-              <p><em>"40 squares later and another happy client!"</em> Full roof replacement spanning main gables, front porch overhang, and attached two-car carport.</p>
-            </div>
-          </article>
-
-          <!-- Card 8: 40-Square Synthetic Underlayment & Shingle Layup (Oct 2) -->
-          <article class="project-card" data-category="roofing"
-            data-lightbox-src="assets/images/reroof-4.jpg"
-            data-lightbox-title="Synthetic Underlayment &amp; Staggered Shingle Coursework"
-            data-lightbox-caption="In-progress detail from the 40-square re-roof showing high-tensile synthetic underlayment, valley lining, and foam roof cushions.">
-            <div class="project-img-wrap">
-              <img src="assets/images/reroof-4.jpg" alt="Synthetic roof underlayment and architectural shingle installation in progress" loading="lazy" />
-              <span class="project-tag">ROOF DECK PREP</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Oct 2 • Craftsmanship Detail</span>
-                <span>Synthetic Underlayment</span>
-              </div>
-              <h3>Synthetic Moisture Barrier &amp; Valley Engineering</h3>
-              <p>We never cut corners under the shingles—every re-roof starts with clean decking inspection, premium synthetic underlayment, and precision starter courses.</p>
-            </div>
-          </article>
-
-          <!-- Card 9: Full Home Restoration & Painted Brick Exterior (Oct 27) -->
-          <article class="project-card" data-category="restoration"
-            data-lightbox-src="assets/images/restoration-5.jpg"
-            data-lightbox-title="Full Fire Restoration &amp; Exterior Brick Revamp"
-            data-lightbox-caption="Oct 27 Post: Rebuilt roof system, soffits, carport structure, and crisp white exterior masonry paint following major fire damage.">
-            <div class="project-img-wrap">
-              <img src="assets/images/restoration-5.jpg" alt="Completed exterior of fire-damaged ranch home with new roof and white painted brick" loading="lazy" />
-              <span class="project-tag">FULL HOME REVAMP</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Oct 27 • Turn-Key Rebuild</span>
-                <span>Roofing, Framing &amp; Paint</span>
-              </div>
-              <h3>Complete Fire-Damaged Home Exterior Rebirth</h3>
-              <p>Following severe roof and structural fire damage, our crew installed brand-new trusses, architectural shingles, carport ceilings, and modern white brick paint.</p>
-            </div>
-          </article>
-
-          <!-- Card 10: Interior Framing & Stud Rebuild (Oct 27) -->
-          <article class="project-card" data-category="restoration"
-            data-lightbox-src="assets/images/restoration-4.jpg"
-            data-lightbox-title="Full Interior Stud Framing &amp; Structural Rebuild"
-            data-lightbox-caption="Oct 27 Restoration Progress: Brand-new interior wall studs and ceiling joists replacing fire-damaged framing.">
-            <div class="project-img-wrap">
-              <img src="assets/images/restoration-4.jpg" alt="New interior wood stud framing during structural home restoration" loading="lazy" />
-              <span class="project-tag">STRUCTURAL FRAMING</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Oct 27 • Structural Carpentry</span>
-                <span>Interior Framing</span>
-              </div>
-              <h3>Gut-to-Studs Structural Framing Reconstruction</h3>
-              <p>Complete removal of compromised framing and installation of plumb, code-compliant new timber wall studs and ceiling framing.</p>
-            </div>
-          </article>
-
-          <!-- Card 11: Fire Mitigation & Charred Truss Tear-Out (Oct 27) -->
-          <article class="project-card" data-category="restoration"
-            data-lightbox-src="assets/images/restoration-3.jpg"
-            data-lightbox-title="Fire Mitigation &amp; Charred Truss Assessment"
-            data-lightbox-caption="Oct 27 Restoration Phase: Stripping fire-damaged drywall and roof decking down to bare slab and framing for full remediation.">
-            <div class="project-img-wrap">
-              <img src="assets/images/restoration-3.jpg" alt="Fire-charred roof trusses stripped down for structural mitigation" loading="lazy" />
-              <span class="project-tag">FIRE MITIGATION</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Oct 27 • Mitigation Phase</span>
-                <span>Demolition &amp; Remediation</span>
-              </div>
-              <h3>Heavy Fire &amp; Smoke Structural Mitigation</h3>
-              <p>Safe, thorough strip-out of smoke-saturated materials and charred trusses down to the concrete slab so the rebuild starts completely clean.</p>
-            </div>
-          </article>
-
-          <!-- Card 12: Tile Detail Close-Up (Nov 18) -->
-          <article class="project-card" data-category="remodeling"
-            data-lightbox-src="assets/images/tile-install-1.jpg"
-            data-lightbox-title="Precision Mosaic Grout &amp; Alignment Detail"
-            data-lightbox-caption="Nov 18 Tile Close-up: Consistent spacing and smooth sanded grout finish on white and gray octagon mosaic tile.">
-            <div class="project-img-wrap">
-              <img src="assets/images/tile-install-1.jpg" alt="Close-up of white and gray octagon mosaic tile grout workmanship" loading="lazy" />
-              <span class="project-tag">FINISH CRAFTSMANSHIP</span>
-              <button type="button" class="project-zoom-btn" aria-label="Inspect photo">Inspect Photo ⤢</button>
-            </div>
-            <div class="project-info">
-              <div class="project-meta">
-                <span>Nov 18 • Detail Inspection</span>
-                <span>Flooring &amp; Grout Work</span>
-              </div>
-              <h3>Close-Up Tile Alignment &amp; Grout Finish</h3>
-              <p>Our interior finish crews bring the same discipline to bathroom tile and flooring that our structural crews bring to 40-square roofs.</p>
-            </div>
+            </button>
           </article>
         </div>
       </div>
@@ -871,118 +677,29 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE PROJECT SCOPE & BUDGET PLANNER -->
+    <!-- COMPACT PROJECT SCOPE PLANNER LAUNCHER -->
     <section class="section estimator-section" id="estimator">
       <div class="container">
-        <div class="section-header">
-          <div>
+        <div class="planner-banner">
+          <div class="planner-banner-copy">
             <span class="section-kicker">South GA project scope planner</span>
             <h2 class="section-title">BUILD YOUR PROJECT SCOPE &amp; TIMELINE</h2>
-          </div>
-          <p class="section-subtitle">
-            Configure your roofing, restoration, or remodeling scope below to see an instant ballpark breakdown—then send your exact specs directly to our Valdosta office for a free on-site quote.
-          </p>
-        </div>
-
-        <div class="estimator-grid">
-          <div class="estimator-controls">
-            <!-- Step 1: Trade -->
-            <div class="est-group">
-              <label class="est-label">1. Select Primary Project Category</label>
-              <div class="est-pills" id="estCategoryPills">
-                <button type="button" class="est-pill active" data-cat="shingle" data-name="Architectural Shingle Re-Roof" data-unit="Roof Size (Squares / Sq Ft)" data-min="15" data-max="60" data-default="35" data-rate-low="410" data-rate-high="540" data-timeline="2 – 4 Days">
-                  Architectural Shingle Roof
-                </button>
-                <button type="button" class="est-pill" data-cat="metal" data-name="Ribbed / Standing-Seam Metal Roof" data-unit="Roof Size (Squares / Sq Ft)" data-min="15" data-max="60" data-default="32" data-rate-low="580" data-rate-high="790" data-timeline="3 – 5 Days">
-                  Metal Roof System
-                </button>
-                <button type="button" class="est-pill" data-cat="flat" data-name="Warrantied Flat / Low-Slope Roof" data-unit="Flat Roof Area (Squares)" data-min="5" data-max="45" data-default="16" data-rate-low="520" data-rate-high="720" data-timeline="2 – 4 Days">
-                  Flat Roof w/ Warranty
-                </button>
-                <button type="button" class="est-pill" data-cat="restoration" data-name="Storm, Fallen-Tree or Fire Restoration" data-unit="Impacted Home Area (×100 Sq Ft)" data-min="5" data-max="40" data-default="18" data-rate-low="1600" data-rate-high="2800" data-timeline="3 – 8 Weeks">
-                  Storm / Tree / Fire Restoration
-                </button>
-                <button type="button" class="est-pill" data-cat="remodel" data-name="Home Remodel, Addition or Investor Revamp" data-unit="Project Area (×100 Sq Ft)" data-min="2" data-max="35" data-default="12" data-rate-low="1350" data-rate-high="2300" data-timeline="2 – 6 Weeks">
-                  Remodel / Investor Revamp
-                </button>
-                <button type="button" class="est-pill" data-cat="tilepaint" data-name="Custom Tile, Flooring &amp; Paint Package" data-unit="Floor / Surface Area (×100 Sq Ft)" data-min="2" data-max="30" data-default="8" data-rate-low="650" data-rate-high="1150" data-timeline="4 – 10 Days">
-                  Tile, Flooring &amp; Paint
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 2: Scale Slider -->
-            <div class="est-group">
-              <div class="est-slider-header">
-                <label class="est-label" for="estSizeRange" id="estUnitLabel">2. Approximate Roof Size (Squares &amp; Sq Ft)</label>
-                <span class="est-size-readout" id="estSizeReadout">35 Squares (~3,500 sq ft)</span>
-              </div>
-              <input type="range" id="estSizeRange" min="15" max="60" value="35" class="est-range" />
-              <div class="est-range-hints">
-                <span>Smaller / Partial</span>
-                <span>Average Home (25–35 Sq)</span>
-                <span>Large Estate (40–60 Sq)</span>
-              </div>
-            </div>
-
-            <!-- Step 3: Funding / Insurance Mode -->
-            <div class="est-group">
-              <label class="est-label">3. Project Pathway &amp; Additional Trades</label>
-              <div class="est-checkboxes">
-                <label class="est-check-card">
-                  <input type="checkbox" id="estInsuranceCheck" value="Insurance Claim Cooperation Needed" />
-                  <span>Insurance Claim / Storm Damage Assessment Needed</span>
-                </label>
-                <label class="est-check-card">
-                  <input type="checkbox" id="estPaintCheck" value="Add Exterior/Interior Painting" />
-                  <span>Include Exterior or Interior Painting</span>
-                </label>
-                <label class="est-check-card">
-                  <input type="checkbox" id="estFlooringCheck" value="Add Custom Tile or Flooring" />
-                  <span>Include Custom Tile or Flooring Installation</span>
-                </label>
-                <label class="est-check-card">
-                  <input type="checkbox" id="estMitigationCheck" value="Urgent Tarping / Structural Mitigation" />
-                  <span>Urgent Mitigation / Fallen-Tree Stabilization</span>
-                </label>
-              </div>
+            <p class="section-subtitle">
+              Configure your roof size, storm restoration, or remodel specs in our pop-up planner for an instant ballpark range—then send it straight to our Valdosta office.
+            </p>
+            <div class="planner-quick-tags">
+              <span>Roofing (Shingle · Metal · Flat)</span>
+              <span>Storm &amp; Fire Restoration</span>
+              <span>Remodels · Tile · Paint</span>
             </div>
           </div>
-
-          <!-- Estimator Output Summary Card -->
-          <div class="estimator-summary">
-            <div class="summary-top">
-              <span class="summary-kicker">Build CCR scope summary</span>
-              <h3 id="estSummaryTitle">Architectural Shingle Re-Roof</h3>
-              <p class="summary-note">Ballpark South GA Planning Range (Free On-Site Measurement Required for Exact Quote)</p>
-            </div>
-
-            <div class="summary-price-box">
-              <span class="price-label">ESTIMATED PLANNING RANGE</span>
-              <div class="price-value" id="estPriceRange">$14,350 – $18,900</div>
-              <span class="price-sub" id="estInsuranceNote">Or covered via approved insurance claim (deductible applies)</span>
-            </div>
-
-            <div class="summary-metrics">
-              <div class="sum-metric">
-                <span class="sum-label">EST. FIELD TIMELINE</span>
-                <span class="sum-val" id="estTimeline">2 – 4 Days</span>
-              </div>
-              <div class="sum-metric">
-                <span class="sum-label">WARRANTY &amp; LICENSE</span>
-                <span class="sum-val">Licensed, Insured &amp; Warrantied</span>
-              </div>
-            </div>
-
-            <ul class="summary-includes" id="estIncludesList">
-              <li>Complete tear-off, decking inspection &amp; synthetic underlayment</li>
-              <li>Architectural shingles or metal/flat membrane with proper warranty</li>
-              <li>Full magnetic nail sweep &amp; roll-off dumpster cleanup</li>
-            </ul>
-
-            <button type="button" class="btn btn-gold btn-block" id="applyEstimateBtn">
-              Load This Scope Into My Free Quote Request ↓
+          <div class="planner-banner-actions">
+            <button type="button" class="btn btn-gold btn-lg" id="openPlannerBtn">
+              Launch Scope &amp; Budget Planner ⤢
             </button>
+            <a href="#contact" class="btn btn-outline-light">
+              Or Request Free Quote Directly
+            </a>
           </div>
         </div>
       </div>
@@ -1310,23 +1027,170 @@
     </a>
   </div>
 
-  <!-- LIGHTBOX MODAL FOR PROJECT PHOTOS -->
-  <div class="lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
-    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <div class="lightbox-content">
-      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">✕</button>
-      <div class="lightbox-img-container">
-        <img src="" alt="" id="lightboxImg" />
-      </div>
-      <div class="lightbox-caption-bar">
-        <div>
-          <h3 id="lightboxTitle">Project Photo</h3>
-          <p id="lightboxCaption"></p>
+  <!-- SCROLL TO TOP BUTTON -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- INTERACTIVE PROJECT GALLERY MODAL (NATIVE DIALOG) -->
+  <dialog class="ccr-modal gallery-modal" id="galleryModal" aria-labelledby="galleryTitle">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">Cornerstone Construction &amp; Restoration LLC</span>
+          <div class="modal-heading-row">
+            <h2 id="galleryModalHeading">South GA Project Gallery</h2>
+            <span class="gallery-counter" id="galleryCounter">1 / 12</span>
+          </div>
         </div>
-        <a href="#contact" class="btn btn-gold btn-sm" id="lightboxQuoteBtn">Request Similar Quote</a>
+        <button type="button" class="modal-close-btn" id="galleryClose" aria-label="Close project gallery">✕</button>
+      </header>
+
+      <div class="modal-filter-bar" id="galleryFilterBar" role="tablist" aria-label="Filter gallery photos by trade">
+        <button type="button" class="filter-btn active" data-gallery-filter="all" role="tab" aria-selected="true">All (12)</button>
+        <button type="button" class="filter-btn" data-gallery-filter="roofing" role="tab" aria-selected="false">Roofing (6)</button>
+        <button type="button" class="filter-btn" data-gallery-filter="restoration" role="tab" aria-selected="false">Restoration (4)</button>
+        <button type="button" class="filter-btn" data-gallery-filter="remodeling" role="tab" aria-selected="false">Remodeling &amp; Tile (2)</button>
+      </div>
+
+      <div class="gallery-stage" id="galleryStage">
+        <button type="button" class="gallery-nav-btn gallery-prev" id="galleryPrev" aria-label="Previous project photo">‹</button>
+        <img src="" alt="" id="galleryImg" />
+        <span class="gallery-stage-tag" id="galleryTag">ROOFING</span>
+        <button type="button" class="gallery-nav-btn gallery-next" id="galleryNext" aria-label="Next project photo">›</button>
+      </div>
+
+      <div class="gallery-caption-bar">
+        <div class="gallery-caption-copy">
+          <span class="gallery-meta" id="galleryMeta">South Georgia</span>
+          <h3 id="galleryTitle">Project Photo</h3>
+          <p id="galleryCaption"></p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="galleryQuoteBtn">
+          Request Similar Quote →
+        </button>
+      </div>
+
+      <div class="gallery-thumbs-strip" id="galleryThumbs" aria-label="Gallery thumbnails"></div>
+    </div>
+  </dialog>
+
+  <!-- INTERACTIVE SCOPE & BUDGET PLANNER MODAL (NATIVE DIALOG) -->
+  <dialog class="ccr-modal planner-modal" id="plannerModal" aria-labelledby="plannerModalTitle">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">South GA project scope planner</span>
+          <h2 id="plannerModalTitle">Configure Project Scope &amp; Ballpark Range</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="plannerClose" aria-label="Close project planner">✕</button>
+      </header>
+
+      <div class="modal-body-scroll">
+        <div class="estimator-grid">
+          <div class="estimator-controls">
+            <!-- Step 1: Trade -->
+            <div class="est-group">
+              <label class="est-label">1. Select Primary Project Category</label>
+              <div class="est-pills" id="estCategoryPills">
+                <button type="button" class="est-pill active" data-cat="shingle" data-name="Architectural Shingle Re-Roof" data-unit="Roof Size (Squares / Sq Ft)" data-min="15" data-max="60" data-default="35" data-rate-low="410" data-rate-high="540" data-timeline="2 – 4 Days">
+                  Architectural Shingle Roof
+                </button>
+                <button type="button" class="est-pill" data-cat="metal" data-name="Ribbed / Standing-Seam Metal Roof" data-unit="Roof Size (Squares / Sq Ft)" data-min="15" data-max="60" data-default="32" data-rate-low="580" data-rate-high="790" data-timeline="3 – 5 Days">
+                  Metal Roof System
+                </button>
+                <button type="button" class="est-pill" data-cat="flat" data-name="Warrantied Flat / Low-Slope Roof" data-unit="Flat Roof Area (Squares)" data-min="5" data-max="45" data-default="16" data-rate-low="520" data-rate-high="720" data-timeline="2 – 4 Days">
+                  Flat Roof w/ Warranty
+                </button>
+                <button type="button" class="est-pill" data-cat="restoration" data-name="Storm, Fallen-Tree or Fire Restoration" data-unit="Impacted Home Area (×100 Sq Ft)" data-min="5" data-max="40" data-default="18" data-rate-low="1600" data-rate-high="2800" data-timeline="3 – 8 Weeks">
+                  Storm / Tree / Fire Restoration
+                </button>
+                <button type="button" class="est-pill" data-cat="remodel" data-name="Home Remodel, Addition or Investor Revamp" data-unit="Project Area (×100 Sq Ft)" data-min="2" data-max="35" data-default="12" data-rate-low="1350" data-rate-high="2300" data-timeline="2 – 6 Weeks">
+                  Remodel / Investor Revamp
+                </button>
+                <button type="button" class="est-pill" data-cat="tilepaint" data-name="Custom Tile, Flooring &amp; Paint Package" data-unit="Floor / Surface Area (×100 Sq Ft)" data-min="2" data-max="30" data-default="8" data-rate-low="650" data-rate-high="1150" data-timeline="4 – 10 Days">
+                  Tile, Flooring &amp; Paint
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Scale Slider -->
+            <div class="est-group">
+              <div class="est-slider-header">
+                <label class="est-label" for="estSizeRange" id="estUnitLabel">2. Approximate Roof Size (Squares &amp; Sq Ft)</label>
+                <span class="est-size-readout" id="estSizeReadout">35 Squares (~3,500 sq ft)</span>
+              </div>
+              <input type="range" id="estSizeRange" min="15" max="60" value="35" class="est-range" />
+              <div class="est-range-hints">
+                <span>Smaller / Partial</span>
+                <span>Average Home (25–35 Sq)</span>
+                <span>Large Estate (40–60 Sq)</span>
+              </div>
+            </div>
+
+            <!-- Step 3: Funding / Insurance Mode -->
+            <div class="est-group">
+              <label class="est-label">3. Project Pathway &amp; Additional Trades</label>
+              <div class="est-checkboxes">
+                <label class="est-check-card">
+                  <input type="checkbox" id="estInsuranceCheck" value="Insurance Claim Cooperation Needed" />
+                  <span>Insurance Claim / Storm Damage Assessment Needed</span>
+                </label>
+                <label class="est-check-card">
+                  <input type="checkbox" id="estPaintCheck" value="Add Exterior/Interior Painting" />
+                  <span>Include Exterior or Interior Painting</span>
+                </label>
+                <label class="est-check-card">
+                  <input type="checkbox" id="estFlooringCheck" value="Add Custom Tile or Flooring" />
+                  <span>Include Custom Tile or Flooring Installation</span>
+                </label>
+                <label class="est-check-card">
+                  <input type="checkbox" id="estMitigationCheck" value="Urgent Tarping / Structural Mitigation" />
+                  <span>Urgent Mitigation / Fallen-Tree Stabilization</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estimator Output Summary Card -->
+          <div class="estimator-summary">
+            <div class="summary-top">
+              <span class="summary-kicker">Build CCR scope summary</span>
+              <h3 id="estSummaryTitle">Architectural Shingle Re-Roof</h3>
+              <p class="summary-note">Ballpark South GA Planning Range (Free On-Site Measurement Required for Exact Quote)</p>
+            </div>
+
+            <div class="summary-price-box">
+              <span class="price-label">ESTIMATED PLANNING RANGE</span>
+              <div class="price-value" id="estPriceRange">$14,350 – $18,900</div>
+              <span class="price-sub" id="estInsuranceNote">Or covered via approved insurance claim (deductible applies)</span>
+            </div>
+
+            <div class="summary-metrics">
+              <div class="sum-metric">
+                <span class="sum-label">EST. FIELD TIMELINE</span>
+                <span class="sum-val" id="estTimeline">2 – 4 Days</span>
+              </div>
+              <div class="sum-metric">
+                <span class="sum-label">WARRANTY &amp; LICENSE</span>
+                <span class="sum-val">Licensed, Insured &amp; Warrantied</span>
+              </div>
+            </div>
+
+            <ul class="summary-includes" id="estIncludesList">
+              <li>Complete tear-off, decking inspection &amp; synthetic underlayment</li>
+              <li>Architectural shingles or metal/flat membrane with proper warranty</li>
+              <li>Full magnetic nail sweep &amp; roll-off dumpster cleanup</li>
+            </ul>
+
+            <button type="button" class="btn btn-gold btn-block" id="applyEstimateBtn">
+              Load This Scope Into My Free Quote Request ↓
+            </button>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
