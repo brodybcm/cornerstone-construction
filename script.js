@@ -551,215 +551,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowRight') stepGallery(1);
   });
 
-  // 5. Scope & Budget Planner Modal (Native <dialog>)
-  const plannerModal = document.getElementById('plannerModal');
-  const openPlannerBtn = document.getElementById('openPlannerBtn');
-  const plannerClose = document.getElementById('plannerClose');
-  let lastPlannerFocusEl = null;
-
-  function openPlannerModal(triggerEl) {
-    if (!plannerModal) return;
-    lastPlannerFocusEl =
-      triggerEl instanceof HTMLElement
-        ? triggerEl
-        : document.activeElement instanceof HTMLElement && document.activeElement !== document.body
-          ? document.activeElement
-          : null;
-    if (!plannerModal.open) plannerModal.showModal();
-    document.body.style.overflow = 'hidden';
-    if (plannerClose) plannerClose.focus();
-  }
-
-  function closePlannerModal() {
-    if (!plannerModal) return;
-    if (plannerModal.open) plannerModal.close();
-  }
-
-  if (openPlannerBtn) {
-    openPlannerBtn.addEventListener('click', () => openPlannerModal(openPlannerBtn));
-  }
-  if (plannerClose) {
-    plannerClose.addEventListener('click', closePlannerModal);
-  }
-  if (plannerModal) {
-    plannerModal.addEventListener('close', () => {
-      document.body.style.overflow = '';
-      if (lastPlannerFocusEl) {
-        lastPlannerFocusEl.focus();
-        lastPlannerFocusEl = null;
-      }
-    });
-    plannerModal.addEventListener('click', (e) => {
-      if (e.target === plannerModal) closePlannerModal();
-    });
-  }
-
-  // 6. Interactive Project Scope & Budget Planner
-  const estPills = document.querySelectorAll('.est-pill');
-  const estSizeRange = document.getElementById('estSizeRange');
-  const estUnitLabel = document.getElementById('estUnitLabel');
-  const estSizeReadout = document.getElementById('estSizeReadout');
-  const estSummaryTitle = document.getElementById('estSummaryTitle');
-  const estPriceRange = document.getElementById('estPriceRange');
-  const estTimeline = document.getElementById('estTimeline');
-  const estInsuranceNote = document.getElementById('estInsuranceNote');
-  const estIncludesList = document.getElementById('estIncludesList');
-  const estInsuranceCheck = document.getElementById('estInsuranceCheck');
-  const estPaintCheck = document.getElementById('estPaintCheck');
-  const estFlooringCheck = document.getElementById('estFlooringCheck');
-  const estMitigationCheck = document.getElementById('estMitigationCheck');
-  const applyEstimateBtn = document.getElementById('applyEstimateBtn');
-
-  const categoryIncludes = {
-    shingle: [
-      'Complete tear-off, decking inspection & synthetic moisture underlayment',
-      'Architectural shingles with proper manufacturer warranty attached',
-      'Ridge vent system, valley flashing & magnetic nail cleanup'
-    ],
-    metal: [
-      'Heavy-gauge ribbed or standing-seam metal roofing panels',
-      'Custom ridge caps, chimney/wall flashing & high-wind fastening',
-      'Long-term weather protection built for South Georgia storms'
-    ],
-    flat: [
-      'Commercial-grade low-slope / flat roof membrane installation',
-      'Proper manufacturer warranty attached & sealed perimeter flashing',
-      'Positive drainage inspection & watertight seam detailing'
-    ],
-    restoration: [
-      'Fallen-tree, wind, water, or fire structural framing & truss rebuild',
-      'Full roof deck, exterior brick/siding & interior stud reconstruction',
-      'Direct insurance adjuster walk-through & line-item documentation'
-    ],
-    remodel: [
-      'Single-contractor coordination across all 6 core residential trades',
-      'Structural framing, room additions, kitchen/bath & exterior curb appeal',
-      'Ideal for family home revamps & turn-key investment properties'
-    ],
-    tilepaint: [
-      'Subfloor leveling, waterproof prep & precision tile/LVP installation',
-      'Interior drywall finishing, trim carpentry & stain-blocking primer',
-      'High-durability exterior brick, siding & fascia coatings'
-    ]
-  };
-
-  let activeEstPill = document.querySelector('.est-pill.active');
-
-  function formatUSD(num) {
-    return '$' + (Math.round(num / 50) * 50).toLocaleString('en-US');
-  }
-
-  function updateEstimator() {
-    if (!activeEstPill || !estSizeRange) return;
-    const cat = activeEstPill.dataset.cat;
-    const name = activeEstPill.dataset.name;
-    const rateLow = Number(activeEstPill.dataset.rateLow);
-    const rateHigh = Number(activeEstPill.dataset.rateHigh);
-    const timeline = activeEstPill.dataset.timeline;
-    const units = Number(estSizeRange.value);
-
-    const isRoof = cat === 'shingle' || cat === 'metal' || cat === 'flat';
-    if (estUnitLabel) {
-      estUnitLabel.textContent = `2. Approximate ${activeEstPill.dataset.unit}`;
-    }
-    if (estSizeReadout) {
-      estSizeReadout.textContent = isRoof
-        ? `${units} Squares (~${(units * 100).toLocaleString()} sq ft)`
-        : `~${(units * 100).toLocaleString()} sq ft area`;
-    }
-
-    let low = units * rateLow;
-    let high = units * rateHigh;
-
-    if (estPaintCheck && estPaintCheck.checked) {
-      low += 2400;
-      high += 4500;
-    }
-    if (estFlooringCheck && estFlooringCheck.checked) {
-      low += 2800;
-      high += 5400;
-    }
-    if (estMitigationCheck && estMitigationCheck.checked) {
-      low += 1200;
-      high += 2500;
-    }
-
-    if (estSummaryTitle) estSummaryTitle.textContent = name;
-    if (estPriceRange) {
-      estPriceRange.textContent = `${formatUSD(low)} – ${formatUSD(high)}`;
-    }
-    if (estTimeline) estTimeline.textContent = timeline;
-
-    if (estInsuranceNote) {
-      if (estInsuranceCheck && estInsuranceCheck.checked) {
-        estInsuranceNote.textContent =
-          '✓ Insurance Claim Mode: We assist with adjuster documentation & carrier cooperation';
-      } else {
-        estInsuranceNote.textContent =
-          'Direct homeowner / investor estimate — or ask about insurance claim cooperation';
-      }
-    }
-
-    if (estIncludesList && categoryIncludes[cat]) {
-      estIncludesList.innerHTML = categoryIncludes[cat]
-        .map((item) => `<li>${item}</li>`)
-        .join('');
-    }
-  }
-
-  estPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      estPills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      activeEstPill = pill;
-
-      if (estSizeRange) {
-        estSizeRange.min = pill.dataset.min;
-        estSizeRange.max = pill.dataset.max;
-        estSizeRange.value = pill.dataset.default;
-      }
-      updateEstimator();
-    });
-  });
-
-  if (estSizeRange) estSizeRange.addEventListener('input', updateEstimator);
-  [estInsuranceCheck, estPaintCheck, estFlooringCheck, estMitigationCheck].forEach((chk) => {
-    if (chk) chk.addEventListener('change', updateEstimator);
-  });
-
-  updateEstimator();
-
-  // Transfer Estimator Scope to Contact Form
+  // 5. Quote Form Service & Details Pre-fill Targets
   const projectServiceSelect = document.getElementById('projectService');
   const projectDetailsTextarea = document.getElementById('projectDetails');
-
-  if (applyEstimateBtn) {
-    applyEstimateBtn.addEventListener('click', () => {
-      const addons = [];
-      if (estInsuranceCheck && estInsuranceCheck.checked) addons.push('Insurance Claim Cooperation');
-      if (estPaintCheck && estPaintCheck.checked) addons.push('Interior/Exterior Painting');
-      if (estFlooringCheck && estFlooringCheck.checked) addons.push('Custom Tile/Flooring');
-      if (estMitigationCheck && estMitigationCheck.checked) addons.push('Urgent Mitigation');
-
-      const summaryText = [
-        `Configured Project Scope: ${estSummaryTitle ? estSummaryTitle.textContent : ''}`,
-        `Estimated Scale: ${estSizeReadout ? estSizeReadout.textContent : ''}`,
-        `Ballpark Range: ${estPriceRange ? estPriceRange.textContent : ''}`,
-        addons.length ? `Additional Selections: ${addons.join(', ')}` : ''
-      ]
-        .filter(Boolean)
-        .join('\n');
-
-      if (projectDetailsTextarea) {
-        projectDetailsTextarea.value = summaryText + '\n\nAdditional Notes: ';
-      }
-
-      lastPlannerFocusEl = null;
-      closePlannerModal();
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      projectDetailsTextarea?.focus();
-    });
-  }
 
   // Gallery Modal "Request Similar Quote" button
   if (galleryQuoteBtn) {
@@ -777,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       lastGalleryFocusEl = null;
       closeGalleryModal();
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('estimate-form')?.scrollIntoView({ behavior: 'smooth' });
       document.getElementById('clientName')?.focus();
     });
   }
@@ -793,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       }
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('estimate-form')?.scrollIntoView({ behavior: 'smooth' });
       document.getElementById('clientName')?.focus();
     });
   });

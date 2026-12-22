@@ -1850,6 +1850,21 @@ textarea {
   color: var(--text-muted);
 }
 
+.highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: rgba(212, 166, 90, 0.12);
+  border: 1px solid var(--gold-border);
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+}
+
 .review-quote {
   font-size: 1rem;
   color: var(--text-cream);
@@ -2023,6 +2038,7 @@ textarea {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   padding: 2.15rem;
+  scroll-margin-top: 88px;
 }
 
 .form-card-header {
@@ -2626,6 +2642,10 @@ textarea {
   color: #0a0a0a;
 }
 
+.status-pill-short {
+  display: none;
+}
+
 /* ==========================================
    RESPONSIVE BREAKPOINTS
    ========================================== */
@@ -2663,7 +2683,7 @@ textarea {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1120px) {
   .topbar-insurance,
   .topbar-divider {
     display: none;
@@ -2733,6 +2753,14 @@ textarea {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .status-pill-full {
+    display: none;
+  }
+
+  .status-pill-short {
+    display: inline;
   }
 
   .contact-method-card:hover {
