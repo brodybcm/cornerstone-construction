@@ -311,6 +311,33 @@ document.addEventListener('DOMContentLoaded', () => {
       service: 'Mitigation & Insurance Claim Assistance'
     },
     {
+      src: 'assets/images/remodel-bedroom-after.jpg',
+      category: 'remodeling',
+      tag: 'INTERIOR REMODEL',
+      meta: 'Recent Project · Interior Renovation · Paint & LVP Flooring',
+      title: 'Completed Bedroom Remodel, Crown Molding & LVP Flooring',
+      caption: 'Fresh interior paint, crisp white crown molding and trim, ceiling fan installation, and wood-look LVP flooring across the full room.',
+      service: 'Home Remodeling / Addition / Investor Rehab'
+    },
+    {
+      src: 'assets/images/remodel-hallway-after.jpg',
+      category: 'remodeling',
+      tag: 'PAINT & FLOORING',
+      meta: 'Recent Project · Interior Finish · Paint, Trim & LVP',
+      title: 'Freshly Painted Hallway, Trim & Wood-Look LVP Flooring',
+      caption: 'Smooth interior drywall finish, neutral wall paint, white crown molding, six-panel doors, and continuous wood-look LVP flooring.',
+      service: 'Interior & Exterior Painting'
+    },
+    {
+      src: 'assets/images/sheetrock-progress.jpg',
+      category: 'remodeling',
+      tag: 'SHEETROCK & DRYWALL',
+      meta: 'In-Progress · Sheetrock Hanging, Taping & Mudding',
+      title: 'In-Progress Sheetrock & Drywall Finishing',
+      caption: 'Wall and ceiling sheetrock installation, taping, and multi-coat joint compound finishing prepped for crisp interior paint.',
+      service: 'Interior & Exterior Painting'
+    },
+    {
       src: 'assets/images/tile-install-2.jpg',
       category: 'remodeling',
       tag: 'TILE & FLOORING',
